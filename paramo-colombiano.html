@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Páramos de Colombia – Ecosistema Vivo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --verde-oscuro: #1a3a2a;
+      --verde-medio: #2d5a3d;
+      --verde-claro: #4a8c5c;
+      --verde-agua: #6dab7a;
+      --verde-hoja: #a8c97f;
+      --cafe-oscuro: #3b2614;
+      --cafe-medio: #6b4423;
+      --cafe-claro: #a0724a;
+      --crema: #f5efe6;
+      --blanco-niebla: #fafaf7;
+      --azul-agua: #4a7fa8;
+      --azul-cielo: #c8dfe8;
+      --texto-oscuro: #1e1e1e;
+      --texto-medio: #3d4038;
+      --sombra: 0 4px 24px rgba(26,58,42,0.13);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--blanco-niebla);
+      color: var(--texto-oscuro);
+      line-height: 1.75;
+    }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(26, 58, 42, 0.97);
+      backdrop-filter: blur(8px);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--verde-agua);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo span { font-size: 1.5rem; }
+
+    .nav-links {
+      display: flex;
+      gap: 0.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #d4e8d0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      transition: background 0.2s, color 0.2s;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      background: rgba(109,171,122,0.25);
+      color: #fff;
+    }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger div { width: 24px; height: 2px; background: var(--verde-agua); border-radius: 2px; transition: 0.3s; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #inicio {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(160deg, #0e2218 0%, #1a3a2a 40%, #2d5a3d 70%, #4a8c5c 100%);
+    }
+
+    .hero-texture {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 60%, rgba(109,171,122,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(74,127,168,0.14) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E");
+    }
+
+    /* Animated floating circles */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(109,171,122,0.18), transparent);
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-orb:nth-child(1) { width: 500px; height: 500px; top: -150px; right: -100px; animation-duration: 9s; }
+    .hero-orb:nth-child(2) { width: 300px; height: 300px; bottom: 50px; left: -80px; animation-duration: 11s; animation-delay: -3s; background: radial-gradient(circle, rgba(74,127,168,0.14), transparent); }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.04); }
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      padding: 2rem;
+      max-width: 860px;
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--verde-agua);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      color: var(--verde-agua);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.78);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-item {
+      text-align: center;
+      animation: fadeUp 1s ease both;
+    }
+    .stat-item:nth-child(2) { animation-delay: 0.15s; }
+    .stat-item:nth-child(3) { animation-delay: 0.3s; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--verde-agua);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: var(--verde-agua);
+      color: var(--verde-oscuro);
+      padding: 0.9rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(109,171,122,0.4);
+    }
+    .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(109,171,122,0.5); }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: bounce 2s ease infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    .scroll-indicator svg { width: 20px; opacity: 0.6; }
+
+    /* ============================================================
+       SECTIONS GENERAL
+    ============================================================ */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--verde-claro);
+      background: rgba(74,140,92,0.1);
+      border: 1px solid rgba(74,140,92,0.25);
+      padding: 0.25rem 0.85rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      color: var(--verde-oscuro);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-lead {
+      font-size: 1.1rem;
+      color: var(--texto-medio);
+      max-width: 680px;
+      margin-bottom: 3rem;
+    }
+
+    /* ============================================================
+       CARACTERÍSTICAS
+    ============================================================ */
+    #caracteristicas { background: var(--crema); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .info-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--sombra);
+      border-top: 4px solid var(--verde-claro);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 36px rgba(26,58,42,0.16); }
+
+    .card-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--verde-claro), var(--verde-medio));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .info-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--verde-oscuro);
+      margin-bottom: 0.7rem;
+    }
+
+    .info-card p { font-size: 0.95rem; color: var(--texto-medio); line-height: 1.7; }
+
+    /* Flora & Fauna strips */
+    .species-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+
+    .species-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--verde-oscuro);
+      position: relative;
+      min-height: 180px;
+      display: flex;
+      align-items: flex-end;
+      cursor: default;
+      box-shadow: var(--sombra);
+    }
+
+    .species-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      opacity: 0.25;
+      user-select: none;
+    }
+
+    .species-info {
+      position: relative;
+      padding: 1.2rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+      width: 100%;
+    }
+
+    .species-name {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1rem;
+      display: block;
+    }
+
+    .species-latin { font-size: 0.78rem; color: var(--verde-agua); font-style: italic; }
+
+    /* ============================================================
+       AMENAZAS
+    ============================================================ */
+    #amenazas { background: #fff; }
+
+    .threat-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .threat-list { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .threat-item {
+      display: flex;
+      gap: 1.2rem;
+      padding: 1.4rem;
+      background: var(--crema);
+      border-radius: 14px;
+      border-left: 5px solid var(--cafe-medio);
+      transition: transform 0.2s;
+    }
+    .threat-item:hover { transform: translateX(4px); }
+
+    .threat-icon {
+      font-size: 2rem;
+      min-width: 48px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .threat-item h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--cafe-oscuro);
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .threat-item p { font-size: 0.9rem; color: var(--texto-medio); }
+
+    /* Infographic panel */
+    .threat-infographic {
+      background: var(--verde-oscuro);
+      border-radius: 20px;
+      padding: 2rem;
+      color: #fff;
+      position: sticky;
+      top: 84px;
+    }
+
+    .threat-infographic h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--verde-agua);
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .bar-chart { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    .bar-row { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .bar-track {
+      height: 10px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--verde-agua), var(--verde-hoja));
+      width: 0;
+      transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bar-fill.brown { background: linear-gradient(90deg, var(--cafe-medio), var(--cafe-claro)); }
+    .bar-fill.blue { background: linear-gradient(90deg, var(--azul-agua), var(--azul-cielo)); }
+
+    .impact-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .impact-box {
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 0.9rem;
+      text-align: center;
+    }
+    .impact-box .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--verde-agua);
+      display: block;
+    }
+    .impact-box .desc { font-size: 0.73rem; color: rgba(255,255,255,0.6); }
+
+    /* ============================================================
+       RESOLUCIONES
+    ============================================================ */
+    #resoluciones { background: linear-gradient(180deg, #eef5ec 0%, var(--crema) 100%); }
+
+    .actions-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      padding: 0.55rem 1.3rem;
+      border-radius: 50px;
+      border: 2px solid var(--verde-claro);
+      background: transparent;
+      color: var(--verde-medio);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--verde-medio);
+      color: #fff;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; animation: fadeIn 0.4s ease; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; } }
+
+    .action-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.8rem;
+      box-shadow: var(--sombra);
+      border-top: 4px solid var(--verde-agua);
+    }
+    .action-card h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--verde-oscuro);
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+    }
+    .action-card p { font-size: 0.92rem; color: var(--texto-medio); }
+    .action-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      background: rgba(74,140,92,0.12);
+      color: var(--verde-medio);
+      border-radius: 50px;
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+      margin-top: 3rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.6rem;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--verde-claro), var(--verde-agua));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.1rem;
+      top: 0.5rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--verde-claro);
+      border: 3px solid var(--crema);
+    }
+
+    .timeline-year { font-size: 0.78rem; color: var(--verde-claro); font-weight: 700; letter-spacing: 0.1em; }
+    .timeline-title { font-family: 'Playfair Display', serif; color: var(--verde-oscuro); font-size: 1rem; margin: 0.2rem 0 0.4rem; }
+    .timeline-text { font-size: 0.9rem; color: var(--texto-medio); }
+
+    /* ============================================================
+       CONCLUSIÓN
+    ============================================================ */
+    #conclusion {
+      background: var(--verde-oscuro);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    #conclusion::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 50%, rgba(109,171,122,0.15), transparent 55%),
+        radial-gradient(ellipse at 85% 20%, rgba(74,127,168,0.1), transparent 50%);
+    }
+
+    .conclusion-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    #conclusion .section-title { color: #fff; }
+
+    .conclusion-text { font-size: 1.05rem; color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; }
+
+    .cta-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(109,171,122,0.3);
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+
+    .cta-box h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--verde-agua);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .cta-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+    .cta-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .cta-list li::before {
+      content: '✓';
+      color: var(--verde-agua);
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--verde-agua);
+      color: var(--verde-oscuro);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .cta-btn:hover { background: var(--verde-hoja); transform: translateY(-2px); }
+
+    /* ============================================================
+       REFERENCIAS
+    ============================================================ */
+    #referencias { background: var(--crema); }
+
+    .ref-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      counter-reset: ref-counter;
+    }
+
+    .ref-item {
+      background: #fff;
+      padding: 1.2rem 1.5rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: var(--texto-medio);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-left: 4px solid var(--verde-claro);
+      line-height: 1.65;
+      counter-increment: ref-counter;
+      position: relative;
+      padding-left: 3.5rem;
+    }
+    .ref-item::before {
+      content: counter(ref-counter);
+      position: absolute;
+      left: 1rem;
+      top: 1.2rem;
+      color: var(--verde-claro);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .ref-item a { color: var(--azul-agua); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--cafe-oscuro);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+    }
+    footer strong { color: var(--verde-agua); }
+
+    /* ============================================================
+       DIVIDERS
+    ============================================================ */
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--verde-oscuro); padding: 1rem; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 0.75rem 1rem; border-radius: 8px; }
+      .hamburger { display: flex; }
+      .threat-layout { grid-template-columns: 1fr; }
+      .threat-infographic { position: static; }
+      .conclusion-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+============================================================ -->
+<nav id="navbar">
+  <div class="nav-logo"><span>🌿</span> Páramos de Colombia</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#caracteristicas">Características</a></li>
+    <li><a href="#amenazas">Amenazas</a></li>
+    <li><a href="#resoluciones">Resoluciones</a></li>
+    <li><a href="#conclusion">Conclusión</a></li>
+    <li><a href="#referencias">Referencias</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="inicio">
+  <div class="hero-texture"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">🇨🇴 Ecosistema colombiano · Plataforma educativa</p>
+    <h1 class="hero-title">Los <em>Páramos</em><br>de Colombia</h1>
+    <p class="hero-sub">
+      Guardianes invisibles del agua, santuarios de vida única y uno de los ecosistemas más frágiles e importantes del planeta. Descúbrelos.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">50%</span>
+        <span class="stat-label">de los páramos del mundo están en Colombia</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">70%</span>
+        <span class="stat-label">del agua del país proviene de páramos</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">36</span>
+        <span class="stat-label">complejos de páramo en el territorio nacional</span>
+      </div>
+    </div>
+    <a href="#caracteristicas" class="hero-btn">Explorar el ecosistema ↓</a>
+  </div>
+
+  <div class="scroll-indicator">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Desplázate
+  </div>
+</section>
+
+<!-- ============================================================
+     CARACTERÍSTICAS
+============================================================ -->
+<section id="caracteristicas">
+  <div class="container">
+    <span class="section-tag">🗺️ Características del ecosistema</span>
+    <h2 class="section-title">¿Qué es el páramo<br>y dónde se encuentra?</h2>
+    <p class="section-lead">
+      El páramo es un ecosistema de alta montaña ubicado entre los 3.000 y 4.000 metros sobre el nivel del mar, en los Andes húmedos de América del Sur. Colombia posee el 50 % de los páramos del mundo, distribuidos en 140 unidades y 36 complejos biogeográficos.
+    </p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="card-icon">🌡️</div>
+        <h3>Clima extremo</h3>
+        <p>Las temperaturas oscilan entre 0 °C y 10 °C. La radiación solar es intensa durante el día y las heladas son comunes por la noche. El piso páramo se extiende entre los 3.000 y 4.000 m s.n.m., cubriendo aproximadamente 23.000 km² (el 2 % del territorio colombiano).</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">💧</div>
+        <h3>La gran esponja de agua</h3>
+        <p>Los páramos actúan como esponjas naturales: absorben la humedad de las nubes y la niebla, y la liberan lentamente hacia ríos y acuíferos. El 70 % del agua que consumen los colombianos proviene de estos ecosistemas. Ciudades como Bogotá, Bucaramanga y Cúcuta dependen directamente de sus páramos.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">🌱</div>
+        <h3>Suelos únicos</h3>
+        <p>Sus suelos, llamados andosoles, tienen una enorme capacidad de retener agua y almacenar carbono atmosférico. Almacenan hasta seis veces más carbono por área que los bosques tropicales, convirtiéndolos en aliados clave frente al cambio climático.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">🦁</div>
+        <h3>Isla biológica</h3>
+        <p>Al distribuirse de forma discontinua en los Andes, los páramos son llamados "archipiélagos biológicos continentales". Esto ha favorecido la evolución de miles de especies únicas que no existen en ningún otro lugar del mundo, incluyendo el 30 % de las plantas endémicas de Colombia.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">📍</div>
+        <h3>Principales complejos</h3>
+        <p>Los más importantes son: <strong>Sumapaz</strong> (el más grande del mundo), <strong>Chingaza</strong> (abastece a Bogotá), <strong>Santurbán</strong> (fuente hídrica de Santander y Norte de Santander), <strong>Las Hermosas</strong> y <strong>Ocetá</strong>. Boyacá es el departamento con mayor extensión de páramos (18,3 % del total nacional).</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">⚖️</div>
+        <h3>Protección legal</h3>
+        <p>Desde la Ley 99 de 1993 los páramos son objeto de protección especial en Colombia. La Ley 1930 de 2018 los declara de importancia estratégica y prioridad nacional, prohibiendo actividades mineras y agropecuarias intensivas en su interior.</p>
+      </div>
+    </div>
+
+    <!-- Flora y Fauna -->
+    <div style="margin-top: 4rem;">
+      <span class="section-tag">🌿 Flora y fauna representativa</span>
+      <h2 class="section-title" style="margin-top: 0.5rem;">Los habitantes del páramo</h2>
+      <p class="section-lead">Desde el emblemático frailejón hasta el majestuoso oso de anteojos, el páramo alberga una comunidad de seres vivos extraordinariamente adaptados.</p>
+
+      <div class="species-strip">
+        <div class="species-card" style="background: #1a3a2a;">
+          <div class="species-bg">🌿</div>
+          <div class="species-info">
+            <span class="species-name">Frailejón</span>
+            <span class="species-latin">Espeletia spp.</span>
+          </div>
+        </div>
+        <div class="species-card" style="background: #2d4a1e;">
+          <div class="species-bg">🐻</div>
+          <div class="species-info">
+            <span class="species-name">Oso de Anteojos</span>
+            <span class="species-latin">Tremarctos ornatus</span>
+          </div>
+        </div>
+        <div class="species-card" style="background: #1e3040;">
+          <div class="species-bg">🦅</div>
+          <div class="species-info">
+            <span class="species-name">Cóndor Andino</span>
+            <span class="species-latin">Vultur gryphus</span>
+          </div>
+        </div>
+        <div class="species-card" style="background: #3b2614;">
+          <div class="species-bg">🐆</div>
+          <div class="species-info">
+            <span class="species-name">Puma</span>
+            <span class="species-latin">Puma concolor</span>
+          </div>
+        </div>
+        <div class="species-card" style="background: #243a2e;">
+          <div class="species-bg">🐸</div>
+          <div class="species-info">
+            <span class="species-name">Ranas de cristal</span>
+            <span class="species-latin">Centrolenidae</span>
+          </div>
+        </div>
+        <div class="species-card" style="background: #2a3d1a;">
+          <div class="species-bg">🌸</div>
+          <div class="species-info">
+            <span class="species-name">Orquídeas de páramo</span>
+            <span class="species-latin">Orchidaceae</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dato destacado frailejón -->
+      <div style="background: var(--verde-oscuro); border-radius: 20px; padding: 2rem; margin-top: 2rem; display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+        <div style="font-size: 4rem; flex-shrink: 0;">🌿</div>
+        <div>
+          <h3 style="font-family: 'Playfair Display', serif; color: var(--verde-agua); font-size: 1.3rem; margin-bottom: 0.5rem;">El frailejón: héroe del agua</h3>
+          <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; max-width: 700px;">
+            El frailejón (<em>Espeletia</em>) es la especie más característica del páramo. Sus hojas cubiertas de pelillos capturan la humedad de la niebla y la convierten en agua líquida que alimenta el suelo. En Colombia existen más de 90 especies endémicas de frailejón. Esta planta evolucionó hace 2,5 millones de años adaptándose a condiciones extremas: frío intenso, alta radiación UV y suelos pobres. Crece entre 2.500 y 4.800 m s.n.m. y puede llegar a medir hasta 12 metros de altura.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     AMENAZAS
+============================================================ -->
+<section id="amenazas">
+  <div class="container">
+    <span class="section-tag">⚠️ Amenazas</span>
+    <h2 class="section-title">¿Qué está poniendo en<br>riesgo a los páramos?</h2>
+    <p class="section-lead">Los páramos colombianos enfrentan presiones intensas que están degradando su cobertura vegetal, alterando el ciclo del agua y amenazando su biodiversidad única.</p>
+
+    <div class="threat-layout">
+      <div class="threat-list">
+        <div class="threat-item">
+          <div class="threat-icon">🌾</div>
+          <div>
+            <h4>Agricultura y ganadería no sostenibles</h4>
+            <p>La expansión de cultivos de papa y el pastoreo compactan y erosionan el suelo paramuno, destruyendo su capacidad de almacenar y filtrar agua. Es la amenaza histórica más extendida sobre estos ecosistemas.</p>
+          </div>
+        </div>
+        <div class="threat-item">
+          <div class="threat-icon">⛏️</div>
+          <div>
+            <h4>Minería</h4>
+            <p>La extracción de carbón, oro y otros minerales dentro de los páramos genera contaminación hídrica, remoción de suelos y destrucción irreversible de la cobertura vegetal. El páramo de Rabanal y Santurbán son casos documentados de afectación minera.</p>
+          </div>
+        </div>
+        <div class="threat-item">
+          <div class="threat-icon">🌡️</div>
+          <div>
+            <h4>Cambio climático</h4>
+            <p>El aumento de temperaturas está desplazando las especies hacia altitudes más altas, reduciendo el área disponible del ecosistema. Según el IDEAM, el cambio climático podría reducir hasta un 75 % de la extensión actual de los páramos en los próximos 50 años.</p>
+          </div>
+        </div>
+        <div class="threat-item">
+          <div class="threat-icon">🔥</div>
+          <div>
+            <h4>Incendios</h4>
+            <p>Los incendios, muchas veces provocados para ampliar terrenos agrícolas, destruyen la cobertura vegetal y los suelos orgánicos del páramo, afectando directamente la regulación hídrica y la vida silvestre.</p>
+          </div>
+        </div>
+        <div class="threat-item">
+          <div class="threat-icon">🗑️</div>
+          <div>
+            <h4>Contaminación y residuos</h4>
+            <p>Estudios documentan la presencia de residuos sólidos en zonas de páramo. En el páramo del Bordoncillo se recolectaron 119 kg de residuos sólidos en una sola intervención, evidenciando el impacto del turismo no regulado y las actividades humanas.</p>
+          </div>
+        </div>
+        <div class="threat-item">
+          <div class="threat-icon">🌿</div>
+          <div>
+            <h4>Deforestación del bosque altoandino</h4>
+            <p>La tala del bosque que rodea el páramo elimina la transición natural entre ecosistemas, dejando al páramo expuesto a colonización agrícola y reduciendo la conectividad biológica.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infografía -->
+      <div class="threat-infographic">
+        <h3>📊 Impacto en cifras</h3>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <div class="bar-label"><span>Área transformada (2009)</span><span>13%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:13%" id="bar1"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Área sin protección legal</span><span>49%</span></div>
+            <div class="bar-track"><div class="bar-fill brown" style="width:49%" id="bar2"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Reducción proyectada al 2070</span><span>75%</span></div>
+            <div class="bar-track"><div class="bar-fill blue" style="width:75%" id="bar3"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Ecosistemas en riesgo en Colombia</span><span>~50%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:50%" id="bar4"></div></div>
+          </div>
+        </div>
+
+        <div class="impact-boxes">
+          <div class="impact-box">
+            <span class="num">1.179</span>
+            <span class="desc">especies en estado de amenaza en Colombia</span>
+          </div>
+          <div class="impact-box">
+            <span class="num">22</span>
+            <span class="desc">ecosistemas colombianos en estado crítico</span>
+          </div>
+          <div class="impact-box">
+            <span class="num">5.955</span>
+            <span class="desc">especies endémicas únicas de Colombia</span>
+          </div>
+          <div class="impact-box">
+            <span class="num">2050</span>
+            <span class="desc">año límite para mayor pérdida en los Andes</span>
+          </div>
+        </div>
+
+        <p style="font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 1.5rem; text-align: center;">
+          Fuentes: Instituto Humboldt, IDEAM, IUCN (ver referencias)
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RESOLUCIONES
+============================================================ -->
+<section id="resoluciones">
+  <div class="container">
+    <span class="section-tag">✅ Resoluciones y planes de acción</span>
+    <h2 class="section-title">¿Qué se está haciendo<br>para protegerlos?</h2>
+    <p class="section-lead">Desde leyes nacionales hasta proyectos comunitarios de restauración, múltiples actores trabajan por la conservación de los páramos colombianos.</p>
+
+    <div class="actions-tabs">
+      <button class="tab-btn active" onclick="showTab('gobierno')">🏛️ Acciones gubernamentales</button>
+      <button class="tab-btn" onclick="showTab('ong')">🌍 Proyectos de conservación</button>
+      <button class="tab-btn" onclick="showTab('propuestas')">💡 Propuestas ciudadanas</button>
+    </div>
+
+    <div class="tab-content active" id="tab-gobierno">
+      <div class="action-card">
+        <span class="action-badge">Ley nacional</span>
+        <h4>Ley 1930 de 2018 – Ley de Páramos</h4>
+        <p>Declara los páramos como ecosistemas de importancia estratégica y establece medidas para su protección, prohibiendo actividades mineras y agropecuarias intensivas. Faculta al Ministerio de Ambiente para delimitar y proteger cada complejo de páramo.</p>
+      </div>
+      <div class="action-card">
+        <span class="action-badge">Política pública</span>
+        <h4>Delimitación de complejos de páramo</h4>
+        <p>El Ministerio de Ambiente y Desarrollo Sostenible, con base en la cartografía del Instituto Humboldt a escala 1:100.000, ha delimitado oficialmente los 36 complejos de páramo, lo que es el primer paso legal para su protección efectiva.</p>
+      </div>
+      <div class="action-card">
+        <span class="action-badge">Sistema de áreas protegidas</span>
+        <h4>RUNAP y parques naturales</h4>
+        <p>El Registro Único Nacional de Áreas Protegidas (RUNAP) incluye varios complejos de páramo. Desde la década de los 70 se han incrementado las categorías de protección, aunque aún el 49 % del área paramuna no cuenta con protección formal.</p>
+      </div>
+      <div class="action-card">
+        <span class="action-badge">Marco legal</span>
+        <h4>Ley 99 de 1993 y Ley 1382 de 2010</h4>
+        <p>Estas leyes establecieron los principios ambientales de protección de páramos y prohíben la minería en estos ecosistemas, sentando las bases del marco legal vigente que los protege.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-ong">
+      <div class="action-card">
+        <span class="action-badge">Conservación activa</span>
+        <h4>Programas de restauración del Instituto Humboldt</h4>
+        <p>El Instituto de Investigación de Recursos Biológicos Alexander von Humboldt desarrolla programas de monitoreo, restauración y generación de conocimiento sobre los páramos. Su trabajo es la base científica para la toma de decisiones de conservación en Colombia.</p>
+      </div>
+      <div class="action-card">
+        <span class="action-badge">WWF Colombia</span>
+        <h4>Monitoreo e investigación participativa</h4>
+        <p>WWF Colombia trabaja en el monitoreo de ecosistemas paramunos, el desarrollo de proyectos con comunidades locales y la promoción de prácticas agrícolas sostenibles y turismo responsable para reducir las presiones sobre el páramo.</p>
+      </div>
+      <div class="action-card">
+        <span class="action-badge">Fondos de agua</span>
+        <h4>Modelo FONAG – Guardapáramos</h4>
+        <p>Inspirado en el modelo ecuatoriano del FONAG, programas de guardapáramos contratan a personas de comunidades locales para monitorear áreas de conservación, identificar amenazas, combatir incendios y recopilar datos de biodiversidad.</p>
+      </div>
+      <div class="action-card">
+        <span class="action-badge">Frailejones</span>
+        <h4>Estrategia nacional de conservación de frailejones</h4>
+        <p>El Instituto Humboldt propone una estrategia orientada por misiones para conservar las más de 90 especies de frailejones en Colombia, integrando educación ambiental, investigación científica y participación comunitaria.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-propuestas">
+      <div class="action-card">
+        <span class="action-badge">Educación ambiental</span>
+        <h4>Programas educativos en escuelas</h4>
+        <p>Llevar el conocimiento sobre los páramos a las aulas mediante talleres, excursiones guiadas y centros de interpretación ambiental. Se ha demostrado que estos programas generan apropiación del ecosistema en las comunidades locales y futuras generaciones.</p>
+      </div>
+      <div class="action-card">
+        <span class="action-badge">Economía sostenible</span>
+        <h4>Pago por Servicios Ambientales (PSA)</h4>
+        <p>Compensar económicamente a las comunidades que habitan los páramos y adoptan prácticas sostenibles, como una alternativa viable para reducir la presión agropecuaria sobre estos ecosistemas sin afectar sus medios de vida.</p>
+      </div>
+      <div class="action-card">
+        <span class="action-badge">Turismo responsable</span>
+        <h4>Ecoturismo regulado</h4>
+        <p>Desarrollar rutas de turismo ecológico con guías locales, con cupos limitados de visitantes y protocolos de no dejar residuos. Esto genera ingresos para las comunidades y sensibilización en los visitantes sin dañar el ecosistema.</p>
+      </div>
+      <div class="action-card">
+        <span class="action-badge">Restauración</span>
+        <h4>Siembra de frailejones y plantas nativas</h4>
+        <p>Proyectos comunitarios de restauración ecológica que siembran frailejones y otras plantas nativas en áreas degradadas del páramo. Investigaciones muestran que con control efectivo de las presiones, los equilibrios naturales pueden recuperarse en menos de una década.</p>
+      </div>
+    </div>
+
+    <!-- Timeline legislativo -->
+    <div style="margin-top: 4rem;">
+      <h3 style="font-family: 'Playfair Display', serif; color: var(--verde-oscuro); font-size: 1.5rem; margin-bottom: 0.5rem;">Línea de tiempo: protección legal de los páramos</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-year">1993</span>
+          <p class="timeline-title">Ley 99 — Creación del Ministerio de Ambiente</p>
+          <p class="timeline-text">Los páramos son declarados objeto de protección especial por primera vez en Colombia.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2010</span>
+          <p class="timeline-title">Ley 1382 — Prohibición de minería en páramos</p>
+          <p class="timeline-text">Por primera vez se establece la necesidad de delimitar geográficamente los páramos para protegerlos de actividades mineras.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2016</span>
+          <p class="timeline-title">Sentencia C-035 de la Corte Constitucional</p>
+          <p class="timeline-text">Ratifica que la delimitación de páramos debe basarse en criterios científicos del Instituto Humboldt para garantizar mayor protección.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2018</span>
+          <p class="timeline-title">Ley 1930 — Ley de Páramos</p>
+          <p class="timeline-text">Máximo avance legislativo: declara los páramos como ecosistemas estratégicos nacionales con régimen especial de protección.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONCLUSIÓN
+============================================================ -->
+<section id="conclusion">
+  <div class="container">
+    <div class="conclusion-layout">
+      <div>
+        <span class="section-tag">🌱 Conclusión</span>
+        <h2 class="section-title">El futuro del páramo<br>depende de todos</h2>
+        <p class="conclusion-text">
+          Los páramos colombianos son mucho más que paisajes de montaña: son los proveedores de agua de millones de personas, refugios de biodiversidad irreemplazable y guardianes del clima. El 50 % de estos ecosistemas únicos en el mundo se encuentra en Colombia, y su futuro depende de las decisiones que tomemos hoy.
+        </p>
+        <p class="conclusion-text">
+          Aunque existe un marco legal progresivamente más robusto, el 49 % del área paramuna aún no cuenta con protección formal. La presión de la agricultura, la minería y el cambio climático continúa. Sin acción colectiva, podríamos perder hasta el 75 % de la extensión de estos ecosistemas en los próximos 50 años.
+        </p>
+        <p class="conclusion-text">
+          La buena noticia es que la recuperación es posible: cuando se controlan las presiones, la naturaleza del páramo puede restaurarse. Los frailejones vuelven a crecer, los ríos recuperan su caudal y el puma regresa. Solo necesitamos voluntad, conocimiento y compromiso comunitario.
+        </p>
+      </div>
+
+      <div class="cta-box">
+        <h3>🤝 ¿Qué puedes hacer tú?</h3>
+        <ul class="cta-list">
+          <li>Informarte y compartir conocimiento sobre los páramos con tu comunidad</li>
+          <li>Consumir productos agrícolas de prácticas sostenibles certificadas</li>
+          <li>Participar en jornadas de limpieza y restauración ecológica</li>
+          <li>Apoyar organizaciones que trabajan por la conservación de páramos</li>
+          <li>Visitar los páramos responsablemente: no dejes residuos, no dañes la vegetación</li>
+          <li>Exigir a las autoridades que hagan efectiva la protección legal vigente</li>
+        </ul>
+        <a href="#inicio" class="cta-btn">Volver al inicio ↑</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REFERENCIAS
+============================================================ -->
+<section id="referencias">
+  <div class="container">
+    <span class="section-tag">📚 Referencias</span>
+    <h2 class="section-title">Fuentes de información</h2>
+    <p class="section-lead">Todas las fuentes citadas en esta página corresponden a organismos oficiales, institutos de investigación y publicaciones académicas verificadas.</p>
+
+    <div class="ref-list">
+      <div class="ref-item">
+        Burbano-Girón, J., Molina Berbeo, M. A., Gutiérrez Montoya, C. &amp; Ochoa-Quintero, J. M. (2020). Estado de conservación de los páramos en Colombia. En: Moreno, L. A., Andrade, G. I., Didier, G. &amp; Hernández-Manrique, O. L. (Eds.), <em>Biodiversidad 2020. Estado y tendencias de la biodiversidad continental de Colombia</em>. Instituto de Investigación de Recursos Biológicos Alexander von Humboldt. <a href="https://reporte.humboldt.org.co/biodiversidad/2020/cap1/101/" target="_blank">reporte.humboldt.org.co</a>
+      </div>
+      <div class="ref-item">
+        Pérez-Moreno, H., Marín, C. y León, O. (2016). La diversidad biológica en los ecosistemas de páramo. En: Gómez, M. F., Moreno, L. A., Andrade, G. I. y Rueda, C. (Eds.), <em>Biodiversidad 2015. Estado y Tendencias de la Biodiversidad Continental de Colombia</em>. Instituto Alexander von Humboldt. <a href="https://reporte.humboldt.org.co/biodiversidad/2015/cap1/106/" target="_blank">reporte.humboldt.org.co</a>
+      </div>
+      <div class="ref-item">
+        Cardona, D. &amp; Vargas, G. (2016). Los páramos en Colombia, un ecosistema en riesgo. <em>INGENIARE, Universidad Libre-Barranquilla</em>, 11(19), 127-136. <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=5662382" target="_blank">Dialnet</a>
+      </div>
+      <div class="ref-item">
+        Alzate, F. &amp; Giraldo-Gómez, S. (2023). Bases para la construcción de una estrategia para la conservación de los frailejones de Colombia. <em>Biodiversidad en la Práctica</em>. Revistas del Instituto Humboldt. <a href="https://revistas.humboldt.org.co/index.php/BEP/article/view/1226" target="_blank">revistas.humboldt.org.co</a>
+      </div>
+      <div class="ref-item">
+        Instituto Humboldt. (2020). En Colombia, más de la mitad de sus ecosistemas se encuentran en riesgo. Instituto de Investigación de Recursos Biológicos Alexander von Humboldt. <a href="https://www.humboldt.org.co/noticias/en-colombia-mas-de-la-mitad-de-sus-ecosistemas-se-encuentran-en-riesgo" target="_blank">humboldt.org.co</a>
+      </div>
+      <div class="ref-item">
+        Ministerio de Ambiente y Desarrollo Sostenible de Colombia. (2024). Páramos de Colombia. Dirección de Bosques, Biodiversidad y Servicios Ecosistémicos. <a href="https://www.minambiente.gov.co/direccion-de-bosques-biodiversidad-y-servicios-ecosistemicos/paramos/" target="_blank">minambiente.gov.co</a>
+      </div>
+      <div class="ref-item">
+        WWF Colombia. (s.f.). <em>Páramos de Colombia</em>. World Wildlife Fund. <a href="https://wwflac.awsassets.panda.org/downloads/paramosdecolombia.pdf" target="_blank">wwflac.panda.org</a>
+      </div>
+      <div class="ref-item">
+        The Nature Conservancy. (s.f.). Lecciones de los Páramos: Conservación de cuencas al rescate de la biodiversidad. <a href="https://www.nature.org/es-us/que-hacemos/nuestra-vision/perspectivas/paramos-america-latina-nexo-seguridad-hidrica-biodiversidad/" target="_blank">nature.org</a>
+      </div>
+      <div class="ref-item">
+        Hofstede, R. et al. (2014). <em>Los Páramos Andinos: ¿Qué sabemos? Estado de conocimiento sobre el impacto del cambio climático en el ecosistema páramo</em>. UICN, Quito, Ecuador.
+      </div>
+      <div class="ref-item">
+        Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM). (2011). <em>Programa Nacional para el Manejo Sostenible y Restauración de Ecosistemas de la Alta Montaña Colombiana: Páramos</em>. Ministerio de Ambiente, Vivienda y Desarrollo Territorial. Bogotá.
+      </div>
+      <div class="ref-item">
+        Congreso de Colombia. (2018). <em>Ley 1930 de 2018: Por medio de la cual se dictan disposiciones para la gestión integral de los páramos en Colombia</em>. Bogotá.
+      </div>
+      <div class="ref-item">
+        Sarmiento, C., Osejo, A., Ungar, P. &amp; Zapata, J. (2017). Páramos habitados: desafíos de la gobernanza ambiental de la alta montaña en Colombia. <em>Biodiversidad en la Práctica</em>, 2, 122-145.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>Página web educativa sobre ecosistemas colombianos · <strong>Páramos de Colombia</strong></p>
+  <p style="margin-top: 0.5rem; font-size: 0.75rem;">Información basada en fuentes académicas del Instituto Humboldt, IDEAM, WWF Colombia y el Ministerio de Ambiente.</p>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  // Hamburger menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Tabs
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Animate bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bars = entry.target.querySelectorAll('.bar-fill');
+        bars.forEach(bar => {
+          const target = bar.style.width;
+          bar.style.width = '0';
+          setTimeout(() => { bar.style.width = target; }, 100);
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const infographic = document.querySelector('.threat-infographic');
+  if (infographic) observer.observe(infographic);
+
+  // Smooth nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 80) current = sec.id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.background = a.getAttribute('href') === '#' + current
+        ? 'rgba(109,171,122,0.2)' : '';
+      a.style.color = a.getAttribute('href') === '#' + current ? '#fff' : '';
+    });
+  });
+
+  // Fade-in on scroll for cards
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.info-card, .threat-item, .action-card, .species-card, .timeline-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    cardObserver.observe(el);
+  });
+</script>
+</body>
+</html>
